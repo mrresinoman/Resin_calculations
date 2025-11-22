@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة الريزن والمصلب - العربية</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c9a14a">
+<style>
+ body{margin:0;font-family:Arial,system-ui;background:#f5f4f2;padding:20px;}
+ .container{max-width:480px;margin:auto;background:white;padding:20px;border-radius:15px;
+            box-shadow:0 0 10px rgba(0,0,0,0.15);border-top:6px solid #c9a14a;}
+ .logo{width:130px;display:block;margin:auto;}
+ h1{text-align:center;color:#1e4f91;margin:6px 0;}
+ h2{text-align:center;color:#c9a14a;margin-top:0;font-size:15px;}
+ label{font-weight:bold;font-size:14px;display:block;margin-top:10px;}
+ input{width:100%;padding:10px;font-size:17px;margin-top:5px;border-radius:8px;border:1px solid #aaa;}
+ .btn-main{display:block;text-align:center;background:#1e4f91;color:white;padding:11px;border-radius:10px;
+           text-decoration:none;margin-top:18px;font-size:15px;}
+ .top-links{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;}
+ .small-link{font-size:12px;color:#1e4f91;text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="top-links">
+  <a href="index.html" class="small-link">⬅ اختيار اللغة</a>
+  <span style="font-size:12px;color:#777;">العربية</span>
+</div>
+<img class="logo" src="icon-192.png" alt="MR Resin logo">
+<h1>حاسبة الريزن والمصلب</h1>
+<h2>Resin &amp; Hardener Calculator</h2>
+
+<label for="ml">الكمية بالمللي (ml):</label>
+<input type="number" id="ml" oninput="calc()">
+
+<label for="resin">كمية الريزن (g):</label>
+<input id="resin" readonly>
+
+<label for="hardener">كمية المصلب (g):</label>
+<input id="hardener" readonly>
+
+<a class="btn-main" href="videos.html">📹 فيديوهات الشرح</a>
+</div>
+<script>
+function calc(){{
+ let ml=parseFloat(document.getElementById('ml').value)||0;
+ document.getElementById('resin').value=(ml*0.577).toFixed(1);
+ document.getElementById('hardener').value=(ml*0.49).toFixed(1);
+}}
+</script>
+</body>
+</html>
